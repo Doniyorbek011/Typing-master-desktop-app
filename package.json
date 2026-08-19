@@ -8,7 +8,7 @@
   "scripts": {
     "start": "electron .",
     "dev": "electron .",
-    "build": "electron-packager . typing-master --platform=win32 --arch=x64 --out=dist --overwrite"
+    "build": "electron-packager . typing-master --platform=win32 --arch=x64 --icon=src-tauri/icons/icon.ico --out=dist --overwrite"
   },
   "devDependencies": {
     "@electron/packager": "^18.4.1",

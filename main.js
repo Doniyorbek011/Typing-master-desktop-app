@@ -11,6 +11,7 @@ function createWindow() {
     backgroundColor: '#09090b',
     autoHideMenuBar: true,
     title: 'Typing Master',
+    icon: path.join(__dirname, 'src-tauri', 'icons', 'icon.ico'),
     show: false, // Prevents white flash during startup
     webPreferences: {
       nodeIntegration: false,
