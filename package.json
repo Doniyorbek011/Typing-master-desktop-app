@@ -1,0 +1,17 @@
+{
+  "name": "typing-master",
+  "version": "1.0.0",
+  "description": "Ultra-minimalist, high-performance desktop typing tutor inspired by TypingClub.",
+  "main": "main.js",
+  "author": "Typing Master",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-packager . typing-master --platform=win32 --arch=x64 --out=dist --overwrite"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.4.1",
+    "electron": "^33.2.1"
+  }
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "id": "1",
+    "category": "1-bo'lim: F va J (Asosiy tugmalar)",
+    "title": "Tugmalar bilan tanishuv (F va J)",
+    "description": "Ko'rsatkich barmoqlar uchun F va J asosiy tugmalari bilan bosqichma-bosqich tanishuv.",
+    "targetKeys": ["f", "j", " "],
+    "text": "f f f f j j j j f f j j f j f j fff jjj fff jjj f f j j f j f j"
+  },
+  {
+    "id": "2",
+    "category": "1-bo'lim: F va J (Asosiy tugmalar)",
+    "title": "Tugma juftliklari va mashqlar (F va J)",
+    "description": "F va J tugmalarini ritmik juftliklar va almashinuvchi andozalarda birlashtirish.",
+    "targetKeys": ["f", "j", " "],
+    "text": "fj jf ffj jjf fjj jff fj fj jf jf ff jj ff jj fjf jfj ffjj jjff fj jf"
+  },
+  {
+    "id": "3",
+    "category": "1-bo'lim: F va J (Asosiy tugmalar)",
+    "title": "Mustahkamlash va tezlik mashqi (F va J)",
+    "description": "Ko'rsatkich barmoqlar va bo'sh joy (probel) ritmini to'liq o'zlashtirish.",
+    "targetKeys": ["f", "j", " "],
+    "text": "f j fj jf ff jj fjf jfj fff jjj fj jf fjfj jfjf ffjj jjff f j f j fj jf ff jj"
+  },
+  {
+    "id": "4",
+    "category": "2-bo'lim: D va K (O'rta barmoqlar)",
+    "title": "Tugmalar bilan tanishuv (D va K)",
+    "description": "O'rta barmoqlar uchun D va K asosiy tugmalari bilan bosqichma-bosqich tanishuv.",
+    "targetKeys": ["d", "k", " "],
+    "text": "d d d d k k k k d d k k d k d k ddd kkk ddd kkk d d k k d k d k"
+  },
+  {
+    "id": "5",
+    "category": "2-bo'lim: D va K (O'rta barmoqlar)",
+    "title": "Tugma juftliklari va mashqlar (D va K)",
+    "description": "D va K tugmalarini ritmik juftliklar va ketma-ketliklarda mashq qilish.",
+    "targetKeys": ["d", "k", " "],
+    "text": "dk kd ddk kkd dkk kdd dk dk kd kd dd kk dd kk dkd kdk ddkk kkdd dk kd"
+  },
+  {
+    "id": "6",
+    "category": "2-bo'lim: D va K (O'rta barmoqlar)",
+    "title": "To'liq birlashtirish (D, K, F, J)",
+    "description": "D va K tugmalarini avval o'rganilgan F va J tugmalari bilan birlashtirish.",
+    "targetKeys": ["d", "k", "f", "j", " "],
+    "text": "fj dk fjdk kdfj fd jk df kj fdkj jdfk ffdk jjkd dffk kjjf dfjk jkdf dkfj fkd jdf"
+  },
+  {
+    "id": "7",
+    "category": "3-bo'lim: S va L (Nomsiz barmoqlar)",
+    "title": "Tugmalar bilan tanishuv (S va L)",
+    "description": "Nomsiz barmoqlar uchun S va L asosiy tugmalari bilan tanishuv.",
+    "targetKeys": ["s", "l", " "],
+    "text": "s s s s l l l l s s l l s l s l sss lll sss lll s s l l s l s l"
+  },
+  {
+    "id": "8",
+    "category": "3-bo'lim: S va L (Nomsiz barmoqlar)",
+    "title": "Tugma juftliklari va mashqlar (S va L)",
+    "description": "S va L tugmalarini ritmik juftliklar va uchliklarda mustahkamlash.",
+    "targetKeys": ["s", "l", " "],
+    "text": "sl ls ssl lls sll lss sl sl ls ls ss ll ss ll sls lsl ssll llss sl ls"
+  },
+  {
+    "id": "9",
+    "category": "3-bo'lim: S va L (Nomsiz barmoqlar)",
+    "title": "To'liq birlashtirish (S, L, D, K, F, J)",
+    "description": "S va L tugmalarini F, J, D va K tugmalari bilan to'liq birlashtirish.",
+    "targetKeys": ["s", "l", "d", "k", "f", "j", " "],
+    "text": "sl dk fj sldk lkdf skld lsjf dslk jfsl sdk lkj jkl fds fs jl sf lj sldk fjlk lksd jkfs"
+  },
+  {
+    "id": "10",
+    "category": "4-bo'lim: A va Nuqtali vergul (;)",
+    "title": "Tugmalar bilan tanishuv (A va ;)",
+    "description": "Jimjiloq barmoqlar uchun A va ; tugmalari bilan tanishuv.",
+    "targetKeys": ["a", ";", " "],
+    "text": "a a a a ; ; ; ; a a ; ; a ; a ; aaa ;;; aaa ;;; a a ; ; a ; a ;"
+  },
+  {
+    "id": "11",
+    "category": "4-bo'lim: A va Nuqtali vergul (;)",
+    "title": "Tugma juftliklari va mashqlar (A va ;)",
+    "description": "A va ; tugmalarini ritmik juftliklar va almashinuvchi andozalarda mashq qilish.",
+    "targetKeys": ["a", ";", " "],
+    "text": "a; ;a aa; ;;a a;; ;aa a; a; ;a ;a aa ;; aa ;; a;a ;a; aa;; ;;aa a; ;a"
+  },
+  {
+    "id": "12",
+    "category": "4-bo'lim: A va Nuqtali vergul (;)",
+    "title": "Asosiy qatorni to'liq o'zlashtirish",
+    "description": "To'liq asosiy qator: A, S, D, F, J, K, L va ; tugmalarini mukammal o'zlashtirish.",
+    "targetKeys": ["a", "s", "d", "f", "j", "k", "l", ";", " "],
+    "text": "asdf jkl; ;lkj fdsa a; sl dk fj fall flask salad glad flash ask dad lad all fad alas alfalfa"
+  },
+  {
+    "id": "13",
+    "category": "5-bo'lim: G va H (Ko'rsatkich barmoq harakati)",
+    "title": "Tugmalar bilan tanishuv (G va H)",
+    "description": "Ko'rsatkich barmoqlarni ichkariga cho'zish orqali G va H tugmalarini o'rganish.",
+    "targetKeys": ["g", "h", " "],
+    "text": "g g g g h h h h g g h h g h g h ggg hhh ggg hhh g g h h g h g h"
+  },
+  {
+    "id": "14",
+    "category": "5-bo'lim: G va H (Ko'rsatkich barmoq harakati)",
+    "title": "Tugma juftliklari va mashqlar (G va H)",
+    "description": "G va H tugmalarini F va J bilan birga ritmik ketma-ketliklarda mashq qilish.",
+    "targetKeys": ["g", "h", "f", "j", " "],
+    "text": "gh hg ggh hhg ghh hgg gh gh hg hg fgf jhj fgf jhj ghfg hjgh gh hg gh hg"
+  },
+  {
+    "id": "15",
+    "category": "5-bo'lim: G va H (Ko'rsatkich barmoq harakati)",
+    "title": "G va H bilan asosiy qator mahorati",
+    "description": "G va H tugmalarini butun asosiy qator bilan haqiqiy so'zlar orqali mustahkamlash.",
+    "targetKeys": ["g", "h", "a", "s", "d", "f", "j", "k", "l", ";", " "],
+    "text": "flag glad half shall dash gas had fag flash glass hash hall glad flag dash half gas had hash"
+  },
+  {
+    "id": "16",
+    "category": "6-bo'lim: E va I (Yuqori qator o'rta barmoqlar)",
+    "title": "Tugmalar bilan tanishuv (E va I)",
+    "description": "O'rta barmoqlarni yuqoriga cho'zish orqali E va I tugmalari bilan tanishuv.",
+    "targetKeys": ["e", "i", " "],
+    "text": "e e e e i i i i e e i i e i e i eee iii eee iii e e i i e i e i"
+  },
+  {
+    "id": "17",
+    "category": "6-bo'lim: E va I (Yuqori qator o'rta barmoqlar)",
+    "title": "Tugma juftliklari va mashqlar (E va I)",
+    "description": "D-E-D va K-I-K vertikal harakatlarini ritmik andozalarda mashq qilish.",
+    "targetKeys": ["e", "i", "d", "k", " "],
+    "text": "ei ie eei iie eii iee ei ei ie ie ded kik ded kik de ki ed ik diedike deie kied"
+  },
+  {
+    "id": "18",
+    "category": "6-bo'lim: E va I (Yuqori qator o'rta barmoqlar)",
+    "title": "To'liq birlashtirish (E, I va Asosiy qator)",
+    "description": "E va I tugmalarini barcha asosiy qator harflari bilan so'zlarda qo'llash.",
+    "targetKeys": ["e", "i", "a", "s", "d", "f", "g", "h", "j", "k", "l", ";", " "],
+    "text": "feed feel side hide fake like life file fail sail safe hike ride dial fill idea silk lake leaf"
+  },
+  {
+    "id": "19",
+    "category": "7-bo'lim: R va U (Yuqori qator ko'rsatkich barmoqlar)",
+    "title": "Tugmalar bilan tanishuv (R va U)",
+    "description": "Ko'rsatkich barmoqlarni yuqoriga cho'zish orqali R va U tugmalarini o'rganish.",
+    "targetKeys": ["r", "u", " "],
+    "text": "r r r r u u u u r r u u r u r u rrr uuu rrr uuu r r u u r u r u"
+  },
+  {
+    "id": "20",
+    "category": "7-bo'lim: R va U (Yuqori qator ko'rsatkich barmoqlar)",
+    "title": "Tugma juftliklari va mashqlar (R va U)",
+    "description": "F-R-F va J-U-J harakatlarini ritmik andozalarda mashq qilish.",
+    "targetKeys": ["r", "u", "f", "j", " "],
+    "text": "ru ur rru uur ruu urr ru ru ur ur frf juj frf juj fr ju rf uj fruj ujfr ru ur"
+  },
+  {
+    "id": "21",
+    "category": "7-bo'lim: R va U (Yuqori qator ko'rsatkich barmoqlar)",
+    "title": "To'liq birlashtirish (R, U va O'rganilgan tugmalar)",
+    "description": "R va U tugmalarini so'zlarda ravon qo'llash.",
+    "targetKeys": ["r", "u", "e", "i", "a", "s", "d", "f", "g", "h", "j", "k", "l", ";", " "],
+    "text": "rust rule urge drum surf pure fur rail lure sure user cure real fire ruler guard fruit guide"
+  },
+  {
+    "id": "22",
+    "category": "8-bo'lim: W va O (Yuqori qator nomsiz barmoqlar)",
+    "title": "Tugmalar bilan tanishuv (W va O)",
+    "description": "Nomsiz barmoqlarni yuqoriga ko'tarish orqali W va O tugmalari bilan tanishuv.",
+    "targetKeys": ["w", "o", " "],
+    "text": "w w w w o o o o w w o o w o w o www ooo www ooo w w o o w o w o"
+  },
+  {
+    "id": "23",
+    "category": "8-bo'lim: W va O (Yuqori qator nomsiz barmoqlar)",
+    "title": "Tugma juftliklari va mashqlar (W va O)",
+    "description": "S-W-S va L-O-L harakatlarini ritmik juftliklarda mashq qilish.",
+    "targetKeys": ["w", "o", "s", "l", " "],
+    "text": "wo ow wwo oow woo oww wo wo ow ow sws lol sws lol sw lo ws ol swol olws wo ow"
+  },
+  {
+    "id": "24",
+    "category": "8-bo'lim: W va O (Yuqori qator nomsiz barmoqlar)",
+    "title": "To'liq birlashtirish (W, O va O'rganilgan tugmalar)",
+    "description": "W, O va avval o'rganilgan harflarni boy so'z boyligida qo'llash.",
+    "targetKeys": ["w", "o", "r", "u", "e", "i", "a", "s", "d", "f", "g", "h", "j", "k", "l", ";", " "],
+    "text": "slow wolf flow solo word lord wood work show grow flow blow wide road goal world sword allow"
+  },
+  {
+    "id": "25",
+    "category": "9-bo'lim: Q va P (Yuqori qator jimjiloqlar)",
+    "title": "Tugmalar bilan tanishuv (Q, P, T, Y)",
+    "description": "Yuqori qator jimjiloqlar (Q, P) va ko'rsatkich barmoqlar (T, Y) bilan tanishuv.",
+    "targetKeys": ["q", "p", "t", "y", " "],
+    "text": "q q q q p p p p t t t t y y y y q p t y q p t y qqq ppp ttt yyy q p t y"
+  },
+  {
+    "id": "26",
+    "category": "9-bo'lim: Q va P (Yuqori qator jimjiloqlar)",
+    "title": "Tugma juftliklari va mashqlar (Q, P, T, Y)",
+    "description": "Q-A-;, P-;, F-T-F va J-Y-J ritmik andozalarini mashq qilish.",
+    "targetKeys": ["q", "p", "t", "y", "a", ";", "f", "j", " "],
+    "text": "qp ty pq yt qa; p; ftf jyj qpty ytpq qp ty qt py ftf jyj qa; p; qp ty"
+  },
+  {
+    "id": "27",
+    "category": "9-bo'lim: Q va P (Yuqori qator jimjiloqlar)",
+    "title": "Yuqori qatorni to'liq o'zlashtirish",
+    "description": "Barcha yuqori va asosiy qator harflari yordamida tezkor yozish.",
+    "targetKeys": ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p", " "],
+    "text": "quick type party query puppy quote pretty quiet yellow poetry quality output prototype today reply"
+  },
+  {
+    "id": "28",
+    "category": "10-bo'lim: V va M (Pastki qator ko'rsatkich barmoqlar)",
+    "title": "Tugmalar bilan tanishuv (V va M)",
+    "description": "Ko'rsatkich barmoqlarni pastga yo'naltirib V va M tugmalarini o'rganish.",
+    "targetKeys": ["v", "m", " "],
+    "text": "v v v v m m m m v v m m v m v m vvv mmm vvv mmm v v m m v m v m"
+  },
+  {
+    "id": "29",
+    "category": "10-bo'lim: V va M (Pastki qator ko'rsatkich barmoqlar)",
+    "title": "Tugma juftliklari va mashqlar (V va M)",
+    "description": "F-V-F va J-M-J pastga harakatlarini ritmik ketma-ketlikda mashq qilish.",
+    "targetKeys": ["v", "m", "f", "j", " "],
+    "text": "vm mv vvm mmv vmm mvv vm vm mv mv fvf jmj fvf jmj fv jm vf mj fvmj jmvf vm mv"
+  },
+  {
+    "id": "30",
+    "category": "10-bo'lim: V va M (Pastki qator ko'rsatkich barmoqlar)",
+    "title": "To'liq birlashtirish (V, M va O'rganilgan tugmalar)",
+    "description": "V va M harflarini barcha o'rganilgan harflar bilan so'zlarda qo'llash.",
+    "targetKeys": ["v", "m", "a", "e", "i", "o", "u", " "],
+    "text": "view move beam vain mind menu norm volume live make time warm solve motive frame remove visual"
+  },
+  {
+    "id": "31",
+    "category": "11-bo'lim: B va N (Pastki qator ichki harakatlar)",
+    "title": "Tugmalar bilan tanishuv (B va N)",
+    "description": "Ko'rsatkich barmoqlarni pastga va ichkariga yo'naltirib B va N tugmalarini o'rganish.",
+    "targetKeys": ["b", "n", " "],
+    "text": "b b b b n n n n b b n n b n b n bbb nnn bbb nnn b b n n b n b n"
+  },
+  {
+    "id": "32",
+    "category": "11-bo'lim: B va N (Pastki qator ichki harakatlar)",
+    "title": "Tugma juftliklari va mashqlar (B va N)",
+    "description": "F-B-F va J-N-J harakatlarini juftliklarda mustahkamlash.",
+    "targetKeys": ["b", "n", "f", "j", " "],
+    "text": "bn nb bbn nnb bnn nbb bn bn nb nb fbf jnj fbf jnj fb jn bf nj fbnj jnbf bn nb"
+  },
+  {
+    "id": "33",
+    "category": "11-bo'lim: B va N (Pastki qator ichki harakatlar)",
+    "title": "To'liq birlashtirish (B, N va O'rganilgan tugmalar)",
+    "description": "B va N harflarini to'liq so'zlar va gaplarda ravon qo'llash.",
+    "targetKeys": ["b", "n", "a", "e", "i", "o", "u", " "],
+    "text": "bone name vine bank barn burn noun bean blend banner brown bring brain number begin balance"
+  },
+  {
+    "id": "34",
+    "category": "12-bo'lim: Pastki qator va Tinish belgilari (C, X, Z, ., /)",
+    "title": "Tugmalar bilan tanishuv (C, X, Z, ., /)",
+    "description": "O'rta, nomsiz va jimjiloq barmoqlar uchun pastki qator harflari va tinish belgilari.",
+    "targetKeys": ["c", "x", "z", ",", ".", "/"],
+    "text": "c c c c x x x x z z z z , , . . / / c x z , . / c x z , . / ccc xxx zzz ... ///"
+  },
+  {
+    "id": "35",
+    "category": "12-bo'lim: Pastki qator va Tinish belgilari (C, X, Z, ., /)",
+    "title": "Tugma juftliklari va mashqlar (C, X, Z, ., /)",
+    "description": "D-C-D, S-X-S, A-Z-A, K-,, L-., ;-;-/ harakatlarini mashq qilish.",
+    "targetKeys": ["c", "x", "z", ",", ".", "/"],
+    "text": "cx xz z, ,. ./ dcd sxs aza k,k l.l ;/; cx xz z. ./ cxz ,./ dcd sxs aza k,k l.l"
+  },
+  {
+    "id": "36",
+    "category": "12-bo'lim: Pastki qator va Tinish belgilari (C, X, Z, ., /)",
+    "title": "To'liq alifbo va tinish belgilari integratsiyasi",
+    "description": "Butun alifbo, vergul va nuqta qatnashgan to'liq gaplar.",
+    "targetKeys": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", ",", "."],
+    "text": "calm, exit, zero. zinc zone, exact axis, clan mix. box, zinc, cold, cool, zeal. text. quick reflex."
+  },
+  {
+    "id": "37",
+    "category": "13-bo'lim: Shift va Katta harflar",
+    "title": "Shift tugmasi bilan tanishuv",
+    "description": "Qarama-qarshi Shift texnikasi: chap qo'l harflari uchun o'ng Shift, o'ng qo'l harflari uchun chap Shift.",
+    "targetKeys": ["Shift", "A-Z"],
+    "text": "F J D K S L A G H E I R U W O Q P T Y V M B N C X Z F J D K S L A"
+  },
+  {
+    "id": "38",
+    "category": "13-bo'lim: Shift va Katta harflar",
+    "title": "Bosh harfli so'zlar va ismlar",
+    "description": "Katta harf bilan yoziladigan ismlar, joy nomlari va qisqartmalarni yozish.",
+    "targetKeys": ["Shift", "Ismlar"],
+    "text": "Dan Kim Sam Leo Ana Eve Ian Roy Tom Bob Dan Kim Sam Leo Ana Eve Ian Roy Tom Bob USA NASA HTML CSS"
+  },
+  {
+    "id": "39",
+    "category": "13-bo'lim: Shift va Katta harflar",
+    "title": "Katta harfli gaplar va ravonlik",
+    "description": "Katta harflar va tinish belgilari bilan to'liq gaplarni mashq qilish.",
+    "targetKeys": ["Shift", "Gaplar"],
+    "text": "The Quick Brown Fox Jumps Over The Lazy Dog. Alice And Bob Went To Paris And Tokyo In Summer."
+  },
+  {
+    "id": "40",
+    "category": "14-bo'lim: Raqamlar qatori va Belgilar",
+    "title": "Raqamlar qatori bilan tanishuv",
+    "description": "Raqamlar qatoriga aniq barmoq harakatlari bilan chiqish.",
+    "targetKeys": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", " "],
+    "text": "1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 11 22 33 44 55 66 77 88 99 00 123 456 789 0"
+  },
+  {
+    "id": "41",
+    "category": "14-bo'lim: Raqamlar qatori va Belgilar",
+    "title": "Raqamli andozalar va guruhlar",
+    "description": "Yillar, kodlar, vaqt va foiz ko'rinishidagi raqamli guruhlarni yozish.",
+    "targetKeys": ["0-9", "%", "$"],
+    "text": "2024 1984 365 24 7 100% $42 8080 3000 5173 999 1000 404 200 500 102 304 506 708 901"
+  },
+  {
+    "id": "42",
+    "category": "14-bo'lim: Raqamlar qatori va Belgilar",
+    "title": "Raqamlar va matn integratsiyasi",
+    "description": "Raqamlar va matnli jumlalarni birgalikda uzluksiz yozish.",
+    "targetKeys": ["Raqamlar", "Matn"],
+    "text": "Flight 704 departs at 10:45 on gate 12. Total cost was $350 for 2 tickets, saving 15% overall."
+  },
+  {
+    "id": "43",
+    "category": "15-bo'lim: Tezlik, Oqim va Dasturlash kodi",
+    "title": "Minimalist matn ritmi",
+    "description": "Erkin, xotirjam va barqaror ritm bilan tezyozish texnikasini shakllantirish.",
+    "targetKeys": ["Matn", "Ritm"],
+    "text": "Simplicity is about subtracting the obvious and adding the meaningful. Focus on steady rhythm."
+  },
+  {
+    "id": "44",
+    "category": "15-bo'lim: Tezlik, Oqim va Dasturlash kodi",
+    "title": "Barqaror tezlik va erkin yozish",
+    "description": "Klaviatura geometriyasini to'liq his qilgan holda yuqori tezlikka erishish.",
+    "targetKeys": ["Matn", "Tezlik"],
+    "text": "Touch typing is not about looking at individual keys, but feeling the spatial geometry of the board. Smooth is fast."
+  },
+  {
+    "id": "45",
+    "category": "15-bo'lim: Tezlik, Oqim va Dasturlash kodi",
+    "title": "Dasturchi kodi sintaksisi",
+    "description": "Dasturlash belgilari, jingalak qavslar va shartli operatorlarni tezkor terish.",
+    "targetKeys": ["Kod", "{", "}", ";"],
+    "text": "const speed = calculateWPM(keystrokes, elapsedSeconds); if (accuracy >= 98 && speed > 60) { unlockNextLevel(); }"
+  }
+]

@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Master - Tez yozish o'quv dasturi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-oled">
+  <div id="app-container">
+
+    <!-- ====================================================================
+         SCREEN 1: MAIN APPLICATION DASHBOARD (MULTI-TAB VIEW)
+         ==================================================================== -->
+    <div id="screen-dashboard" class="screen-view active">
+      <!-- Dashboard Top Navigation Bar -->
+      <header class="dash-top-bar">
+        <!-- Left Side: App Brand + Main Navigation Links -->
+        <div class="dash-nav-left">
+          <div class="dash-brand" id="nav-brand-btn" style="cursor: pointer;">
+            <div class="app-logo-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M8 16h8"></path>
+              </svg>
+            </div>
+            <div class="brand-text-group">
+              <span class="brand-name">typing<span class="accent-text">master</span></span>
+              <span class="brand-tag">OLED Nashri</span>
+            </div>
+          </div>
+
+          <!-- Main Navigation Links -->
+          <nav class="main-nav-links">
+            <button class="nav-tab-btn active" id="tab-nav-home" data-tab="home">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+              <span>Bosh sahifa</span>
+            </button>
+            <button class="nav-tab-btn" id="tab-nav-lessons" data-tab="lessons">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              <span>Darslar bo'limi</span>
+            </button>
+            <button class="nav-tab-btn" id="tab-nav-speedtest" data-tab="speedtest">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              <span>Tezlik testi</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Right Side: Prominent Auth / Profile Button & Quick Controls -->
+        <div class="dash-top-actions">
+          <!-- User Profile / Auth Button (Opens Gamified Avatar Login Modal) -->
+          <button id="dash-user-profile-btn" class="user-profile-btn" title="Foydalanuvchi profili yoki Kirish">
+            <span class="u-avatar" id="dash-user-avatar">🦊</span>
+            <div class="u-info">
+              <span class="u-name" id="dash-user-name">Kirish / Ro'yxatdan o'tish</span>
+              <span class="u-badge" id="dash-user-badge">Boshlang'ich</span>
+            </div>
+            <svg class="u-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+
+          <!-- Sound Toggle -->
+          <button id="dash-sound-btn" class="icon-btn active" title="Mexanik tovushni yoqish/o'chirish">
+            <svg class="sound-on-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg class="sound-off-svg hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          
+          <!-- Resume / Continue Button -->
+          <button id="dash-continue-btn" class="btn btn-primary-compact">
+            <span>Mashqni davom ettirish</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Dashboard Content -->
+      <div class="dash-scroll-content">
+
+        <!-- ================================================================
+             TAB 1: BOSH SAHIFA (HOME DASHBOARD & GAMIFIED HIGHLIGHTS)
+             ================================================================ -->
+        <div id="tab-content-home" class="tab-page active">
+          <!-- Hero Section & Stats Summary -->
+          <section class="dash-hero">
+            <div class="hero-left">
+              <div class="hero-greeting-row">
+                <span class="hero-avatar-badge" id="hero-user-avatar">🦊</span>
+                <div>
+                  <h1 class="hero-title" id="hero-welcome-title">Tez yozish o'quv dasturi</h1>
+                  <p class="hero-desc">Asosiy qator anchor tugmalaridan boshlab yuqori tezlik va barmoq xotirasini shakllantirish kursi.</p>
+                </div>
+              </div>
+              <div class="hero-quick-actions">
+                <button id="hero-start-lessons-btn" class="btn btn-pri">
+                  <span>Darslarni boshlash 🚀</span>
+                </button>
+                <button id="hero-start-speedtest-btn" class="btn btn-sec">
+                  <span>Tezlikni sinash ⚡</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Overall User Stats Grid -->
+            <div class="overall-stats-grid">
+              <div class="stat-card">
+                <span class="stat-label">O'rtacha tezlik</span>
+                <div class="stat-val-group">
+                  <span class="stat-val font-mono" id="stat-avg-wpm">0</span>
+                  <span class="stat-unit">WPM</span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Eng yuqori aniqlik</span>
+                <div class="stat-val-group">
+                  <span class="stat-val font-mono" id="stat-best-acc">100</span>
+                  <span class="stat-unit">%</span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Tugallangan darslar</span>
+                <div class="stat-val-group">
+                  <span class="stat-val font-mono" id="stat-completed-count">0</span>
+                  <span class="stat-unit" id="stat-total-count">/ 45</span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Yulduzlar</span>
+                <div class="stat-val-group">
+                  <span class="stat-val font-mono star-gold" id="stat-total-stars">0</span>
+                  <span class="stat-unit">★</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Gamified Highlights Grid: Leaderboard, Badges & Mini-games -->
+          <section class="gamified-highlights-grid">
+            <!-- 1. Weekly Leaderboard (Haftalik peshqadamlar) -->
+            <div class="highlight-card leaderboard-card">
+              <div class="card-header-row">
+                <div class="card-title-group">
+                  <span class="card-icon">🏆</span>
+                  <div>
+                    <h3 class="card-heading">Haftalik peshqadamlar</h3>
+                    <p class="card-subheading">Eng yuqori tezlik ko'rsatgan yozuvchilar reytingi</p>
+                  </div>
+                </div>
+                <span class="live-pill">Jonli</span>
+              </div>
+
+              <div class="leaderboard-list" id="leaderboard-list">
+                <!-- Dynamically populated or enhanced via app.js -->
+                <div class="leaderboard-row rank-1">
+                  <div class="rank-badge">🥇 1</div>
+                  <span class="lb-avatar">🦊</span>
+                  <div class="lb-user-info">
+                    <span class="lb-name">Doniyorbek</span>
+                    <span class="lb-skill">Tajribali</span>
+                  </div>
+                  <span class="lb-wpm font-mono">68 <small>WPM</small></span>
+                </div>
+                <div class="leaderboard-row rank-2">
+                  <div class="rank-badge">🥈 2</div>
+                  <span class="lb-avatar">🤖</span>
+                  <div class="lb-user-info">
+                    <span class="lb-name">Kiber Bot</span>
+                    <span class="lb-skill">Tajribali</span>
+                  </div>
+                  <span class="lb-wpm font-mono">62 <small>WPM</small></span>
+                </div>
+                <div class="leaderboard-row rank-3">
+                  <div class="rank-badge">🥉 3</div>
+                  <span class="lb-avatar">🚀</span>
+                  <div class="lb-user-info">
+                    <span class="lb-name">Fazo Sayyohi</span>
+                    <span class="lb-skill">O'rtacha</span>
+                  </div>
+                  <span class="lb-wpm font-mono">54 <small>WPM</small></span>
+                </div>
+                <div class="leaderboard-row">
+                  <div class="rank-badge">4</div>
+                  <span class="lb-avatar">🦉</span>
+                  <div class="lb-user-info">
+                    <span class="lb-name">Dono Boyqush</span>
+                    <span class="lb-skill">O'rtacha</span>
+                  </div>
+                  <span class="lb-wpm font-mono">48 <small>WPM</small></span>
+                </div>
+                <div class="leaderboard-row">
+                  <div class="rank-badge">5</div>
+                  <span class="lb-avatar">🐯</span>
+                  <div class="lb-user-info">
+                    <span class="lb-name">Jasur Yo'lbars</span>
+                    <span class="lb-skill">Boshlang'ich</span>
+                  </div>
+                  <span class="lb-wpm font-mono">41 <small>WPM</small></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Badges / Achievements (Yutuqlar va Nishonlar) -->
+            <div class="highlight-card badges-card">
+              <div class="card-header-row">
+                <div class="card-title-group">
+                  <span class="card-icon">🎖️</span>
+                  <div>
+                    <h3 class="card-heading">Yutuqlar va Nishonlar</h3>
+                    <p class="card-subheading">Tez yozish mahoratingiz nishonlari</p>
+                  </div>
+                </div>
+                <span class="badge-count-pill" id="badges-unlocked-count">1 / 4</span>
+              </div>
+
+              <div class="badges-grid" id="badges-grid">
+                <div class="badge-item unlocked" id="badge-first-step">
+                  <span class="badge-icon">🎯</span>
+                  <div class="badge-details">
+                    <div class="badge-name">Birinchi Qadam</div>
+                    <div class="badge-desc">1-darsni muvaffaqiyatli yakunlang</div>
+                  </div>
+                  <span class="badge-status-tag">Ochildi ✓</span>
+                </div>
+
+                <div class="badge-item locked" id="badge-speed-master">
+                  <span class="badge-icon">⚡</span>
+                  <div class="badge-details">
+                    <div class="badge-name">Tezkor Barmoq</div>
+                    <div class="badge-desc">30+ WPM tezlikka erishing</div>
+                  </div>
+                  <span class="badge-status-tag">🔒 Qulflangan</span>
+                </div>
+
+                <div class="badge-item locked" id="badge-flawless">
+                  <span class="badge-icon">💎</span>
+                  <div class="badge-details">
+                    <div class="badge-name">Muzdek Aniqlik</div>
+                    <div class="badge-desc">100% aniqlik bilan darsni o'ting</div>
+                  </div>
+                  <span class="badge-status-tag">🔒 Qulflangan</span>
+                </div>
+
+                <div class="badge-item locked" id="badge-star-collector">
+                  <span class="badge-icon">👑</span>
+                  <div class="badge-details">
+                    <div class="badge-name">Oltin Yulduz</div>
+                    <div class="badge-desc">Kamida 15 ta yulduz to'plang</div>
+                  </div>
+                  <span class="badge-status-tag">🔒 Qulflangan</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Quick Mini-games & Sprint Entry (Tezkor Barmoqlar) -->
+            <div class="highlight-card minigames-card">
+              <div class="card-header-row">
+                <div class="card-title-group">
+                  <span class="card-icon">🎮</span>
+                  <div>
+                    <h3 class="card-heading">Tezkor barmoqlar mashqlari</h3>
+                    <p class="card-subheading">Qiziqarli mini-marafonlar va tezlik bellashuvlari</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="minigames-grid">
+                <div class="minigame-item" id="game-sprint-btn">
+                  <div class="mg-icon-wrap">⚡</div>
+                  <div class="mg-content">
+                    <div class="mg-title">60 Soniyalik Sprint</div>
+                    <div class="mg-desc">1 daqiqada maksimal so'zlarni xatosiz yozing</div>
+                  </div>
+                  <button class="btn btn-primary-compact">Boshlash</button>
+                </div>
+
+                <div class="minigame-item" id="game-homerow-btn">
+                  <div class="mg-icon-wrap">🎹</div>
+                  <div class="mg-content">
+                    <div class="mg-title">Asosiy Qator Marafoni</div>
+                    <div class="mg-desc">ASDF va JKL; tugmalarida maksimal tezlik</div>
+                  </div>
+                  <button class="btn btn-primary-compact">Boshlash</button>
+                </div>
+
+                <div class="minigame-item" id="game-speedtest-btn">
+                  <div class="mg-icon-wrap">🚀</div>
+                  <div class="mg-content">
+                    <div class="mg-title">Rasmiy Tezlik Testi</div>
+                    <div class="mg-desc">WPM ko'rsatkichingizni sertifikat darajasida o'lchang</div>
+                  </div>
+                  <button class="btn btn-primary-compact">Sinash</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ================================================================
+             TAB 2: DARSLAR BO'LIMI (FULL STRUCTURED CURRICULUM LESSONS GRID)
+             ================================================================ -->
+        <div id="tab-content-lessons" class="tab-page">
+          <div class="lessons-tab-header">
+            <div>
+              <h2 class="lessons-page-title">📚 Darslar o'quv dasturi</h2>
+              <p class="lessons-page-sub">TypingClub 3 bosqichli metodikasi asosidagi 15 bo'lim va 45 ta darslik to'liq kurs.</p>
+            </div>
+          </div>
+
+          <!-- Lesson Grid / Map -->
+          <section class="lessons-container" id="lessons-grid-container">
+            <!-- Dynamically injected via app.js -->
+          </section>
+        </div>
+
+        <!-- ================================================================
+             TAB 3: TEZLIK TESTI (SPEED TEST ARENA)
+             ================================================================ -->
+        <div id="tab-content-speedtest" class="tab-page">
+          <div class="speedtest-arena-wrapper">
+            <div class="speedtest-header">
+              <div>
+                <h2 class="speedtest-title">⚡ 60 Soniyalik Tezlik Testi</h2>
+                <p class="speedtest-sub">1 daqiqada qancha so'z (WPM) yoza olishingizni sinab ko'ring!</p>
+              </div>
+              <div class="speedtest-timer-badge">
+                <span class="timer-label">QOLGAN VAQT:</span>
+                <span class="timer-value font-mono" id="st-timer">60s</span>
+              </div>
+            </div>
+
+            <!-- Speedtest HUD live counters -->
+            <div class="st-live-hud">
+              <div class="st-hud-pill">
+                <span class="st-hud-title">TEZLIK</span>
+                <span class="st-hud-num font-mono" id="st-wpm">0</span>
+                <span class="st-hud-unit">WPM</span>
+              </div>
+              <div class="st-hud-pill">
+                <span class="st-hud-title">ANIQLIK</span>
+                <span class="st-hud-num font-mono" id="st-acc">100</span>
+                <span class="st-hud-unit">%</span>
+              </div>
+              <div class="st-hud-pill">
+                <span class="st-hud-title">XATOLAR</span>
+                <span class="st-hud-num font-mono" id="st-mistakes">0</span>
+                <span class="st-hud-unit">ta</span>
+              </div>
+            </div>
+
+            <!-- Speedtest Typing Box -->
+            <div class="st-canvas-card">
+              <div id="st-canvas" tabindex="0" class="st-canvas-box font-mono" role="textbox" aria-label="Tezlik testi maydoni">
+                <div class="st-text-container" id="st-text-container">
+                  <!-- Injected via app.js -->
+                </div>
+              </div>
+              <div class="st-click-reminder" id="st-reminder">
+                <span>Yozishni boshlash uchun shu yerga bosing</span>
+              </div>
+            </div>
+
+            <div class="st-actions-row">
+              <button id="st-restart-btn" class="btn btn-sec">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><polyline points="23 20 23 14 17 14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg>
+                <span>Qaytadan boshlash</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         SCREEN 2: TYPING ARENA / LESSON VIEW
+         ==================================================================== -->
+    <div id="screen-typing" class="screen-view">
+      <!-- Top Navigation & Metrics Bar -->
+      <header id="top-bar">
+        <div class="header-left">
+          <!-- Back to Dashboard button -->
+          <button id="back-to-dash-btn" class="nav-back-btn" title="Bosh sahifaga qaytish (Esc)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Darslar</span>
+          </button>
+
+          <!-- Current Lesson Badge -->
+          <button id="lessons-menu-btn" class="nav-btn" title="Darsni tanlash (Ctrl+O)">
+            <span class="lesson-badge" id="lesson-badge">1</span>
+            <span class="lesson-name" id="lesson-name">Tugmalar bilan tanishuv (F va J)</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        </div>
+
+        <!-- Real-time Live Counters -->
+        <div class="header-center-stats">
+          <div class="stat-pill">
+            <span class="stat-title">TEZLIK</span>
+            <span class="stat-num font-mono" id="hud-wpm">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-title">ANIQLIK</span>
+            <span class="stat-num font-mono" id="hud-acc">100<small>%</small></span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-title">VAQT</span>
+            <span class="stat-num font-mono" id="hud-time">0:00</span>
+          </div>
+        </div>
+
+        <!-- Header Controls -->
+        <div class="header-right">
+          <!-- User Profile compact in typing screen -->
+          <button id="typing-user-profile-btn" class="user-profile-btn compact" title="Foydalanuvchi profili">
+            <span class="u-avatar" id="typing-user-avatar">🦊</span>
+            <span class="u-name" id="typing-user-name">Mehmon</span>
+          </button>
+
+          <button id="typing-sound-btn" class="icon-btn active" title="Mexanik tovushni yoqish/o'chirish">
+            <svg class="sound-on-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg class="sound-off-svg hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <button id="home-row-btn" class="icon-btn active" title="Boshlang'ich barmoq holati (F1)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path>
+              <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path>
+              <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path>
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+            </svg>
+          </button>
+
+          <button id="hands-toggle-btn" class="icon-btn active" title="Klaviatura va barmoqlarni ko'rsatish (F2)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <line x1="6" y1="8" x2="6.01" y2="8"></line>
+              <line x1="10" y1="8" x2="10.01" y2="8"></line>
+              <line x1="14" y1="8" x2="14.01" y2="8"></line>
+              <line x1="18" y1="8" x2="18.01" y2="8"></line>
+              <line x1="8" y1="16" x2="16" y2="16"></line>
+            </svg>
+          </button>
+
+          <button id="restart-btn" class="icon-btn" title="Darsni qaytadan boshlash (Tab+Enter / Ctrl+R)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <polyline points="23 20 23 14 17 14"></polyline>
+              <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Top Level Progress Line -->
+      <div class="progress-bar-track">
+        <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%;"></div>
+      </div>
+
+      <!-- Center Typing Stage -->
+      <main id="typing-stage">
+        <!-- Live Prompt Banner -->
+        <div class="prompt-guide-banner" id="prompt-guide">
+          <span class="finger-prompt-icon">🖐️</span>
+          <span id="finger-instruction"><strong>F</strong> tugmasini <strong>Chap ko'rsatkich barmog'ingiz</strong> bilan bosing</span>
+        </div>
+
+        <!-- Main Typing Canvas Box: Strict 2-Line Window -->
+        <div id="typing-canvas-wrapper">
+          <div id="typing-canvas" tabindex="0" role="textbox" aria-label="Yozish maydoni">
+            <div id="floating-wpm" class="floating-wpm-badge font-mono">0 WPM</div>
+            <div class="typing-line active-line font-mono" id="active-line"></div>
+            <div class="typing-line upcoming-line font-mono" id="upcoming-line"></div>
+          </div>
+        </div>
+
+        <!-- Unfocused Click Overlay -->
+        <div id="focus-reminder" class="focus-reminder hidden">
+          <div class="focus-pill">
+            <span>Yozishni boshlash uchun istalgan joyga yoki tugmaga bosing</span>
+          </div>
+        </div>
+      </main>
+
+      <!-- Interactive Virtual Hands & Keyboard Section -->
+      <section id="hands-keyboard-section">
+        <div class="keyboard-hands-container">
+          
+          <!-- Interactive Home Row Finger Placement Helper Overlay -->
+          <div id="home-row-helper" class="home-row-helper">
+            <div class="hr-helper-header">
+              <div class="hr-helper-title-group">
+                <span class="hr-helper-icon">🖐️</span>
+                <div>
+                  <h3 class="hr-helper-title">Asosiy qatlamdagi boshlang'ich holat</h3>
+                  <p class="hr-helper-subtitle">8 ta barmog'ingizni asosiy tugmalarga qo'ying. <strong>F</strong> va <strong>J</strong> tugmalaridagi bo'rtmalarni his qiling.</p>
+                </div>
+              </div>
+              <button id="close-helper-btn" class="hr-helper-close" title="Qo'llanmani yopish">
+                <span>Mashqni boshlash</span>
+                <kbd>Istalgan tugma</kbd>
+              </button>
+            </div>
+
+            <div class="hr-hands-diagram">
+              <!-- Left Hand Placement -->
+              <div class="hr-hand-col left">
+                <span class="hr-hand-title">CHAP QO'L</span>
+                <div class="hr-chips-row">
+                  <div class="hr-chip zone-pinky-l" title="Chap jimjiloq A ustida dam oladi"><span class="hr-chip-key">A</span><span class="hr-chip-fn">Jimjiloq</span></div>
+                  <div class="hr-chip zone-ring-l" title="Chap nomda bo'lmagan barmoq S ustida dam oladi"><span class="hr-chip-key">S</span><span class="hr-chip-fn">Nomsiz</span></div>
+                  <div class="hr-chip zone-middle-l" title="Chap o'rta barmoq D ustida dam oladi"><span class="hr-chip-key">D</span><span class="hr-chip-fn">O'rta</span></div>
+                  <div class="hr-chip zone-index-l anchor" title="Chap ko'rsatkich barmoq F ustida (Asosiy bo'rtma)"><span class="hr-chip-key">F</span><span class="hr-chip-fn">Ko'rsatkich • Bo'rtma</span></div>
+                </div>
+              </div>
+
+              <div class="hr-divider"></div>
+
+              <!-- Right Hand Placement -->
+              <div class="hr-hand-col right">
+                <span class="hr-hand-title">O'NG QO'L</span>
+                <div class="hr-chips-row">
+                  <div class="hr-chip zone-index-r anchor" title="O'ng ko'rsatkich barmoq J ustida (Asosiy bo'rtma)"><span class="hr-chip-key">J</span><span class="hr-chip-fn">Ko'rsatkich • Bo'rtma</span></div>
+                  <div class="hr-chip zone-middle-r" title="O'ng o'rta barmoq K ustida dam oladi"><span class="hr-chip-key">K</span><span class="hr-chip-fn">O'rta</span></div>
+                  <div class="hr-chip zone-ring-r" title="O'ng nomda bo'lmagan barmoq L ustida dam oladi"><span class="hr-chip-key">L</span><span class="hr-chip-fn">Nomsiz</span></div>
+                  <div class="hr-chip zone-pinky-r" title="O'ng jimjiloq ; ustida dam oladi"><span class="hr-chip-key">;</span><span class="hr-chip-fn">Jimjiloq</span></div>
+                </div>
+              </div>
+
+              <div class="hr-divider"></div>
+
+              <!-- Thumbs -->
+              <div class="hr-hand-col thumbs">
+                <span class="hr-hand-title">BOSH BARMOQLAR</span>
+                <div class="hr-chips-row">
+                  <div class="hr-chip zone-thumb" title="Bosh barmoqlar Bo'sh joy (Space) tugmasida turadi"><span class="hr-chip-key">Space</span><span class="hr-chip-fn">Bosh barmoq</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual QWERTY Keyboard -->
+          <div id="keyboard" class="keyboard">
+            <!-- Row 1 -->
+            <div class="k-row">
+              <div class="k key-sm" data-key="`" data-shift="~" data-finger="lp"><span class="k-sub">~</span><span class="k-main">`</span></div>
+              <div class="k" data-key="1" data-shift="!" data-finger="lp"><span class="k-sub">!</span><span class="k-main">1</span></div>
+              <div class="k" data-key="2" data-shift="@" data-finger="lr"><span class="k-sub">@</span><span class="k-main">2</span></div>
+              <div class="k" data-key="3" data-shift="#" data-finger="lm"><span class="k-sub">#</span><span class="k-main">3</span></div>
+              <div class="k" data-key="4" data-shift="$" data-finger="li"><span class="k-sub">$</span><span class="k-main">4</span></div>
+              <div class="k" data-key="5" data-shift="%" data-finger="li"><span class="k-sub">%</span><span class="k-main">5</span></div>
+              <div class="k" data-key="6" data-shift="^" data-finger="ri"><span class="k-sub">^</span><span class="k-main">6</span></div>
+              <div class="k" data-key="7" data-shift="&" data-finger="ri"><span class="k-sub">&</span><span class="k-main">7</span></div>
+              <div class="k" data-key="8" data-shift="*" data-finger="rm"><span class="k-sub">*</span><span class="k-main">8</span></div>
+              <div class="k" data-key="9" data-shift="(" data-finger="rr"><span class="k-sub">(</span><span class="k-main">9</span></div>
+              <div class="k" data-key="0" data-shift=")" data-finger="rp"><span class="k-sub">)</span><span class="k-main">0</span></div>
+              <div class="k" data-key="-" data-shift="_" data-finger="rp"><span class="k-sub">_</span><span class="k-main">-</span></div>
+              <div class="k" data-key="=" data-shift="+" data-finger="rp"><span class="k-sub">+</span><span class="k-main">=</span></div>
+              <div class="k key-backspace" data-code="Backspace" data-finger="rp"><span class="k-main">Backspace</span></div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="k-row">
+              <div class="k key-tab" data-code="Tab" data-finger="lp"><span class="k-main">Tab</span></div>
+              <div class="k" data-key="q" data-finger="lp"><span class="k-main">Q</span></div>
+              <div class="k" data-key="w" data-finger="lr"><span class="k-main">W</span></div>
+              <div class="k" data-key="e" data-finger="lm"><span class="k-main">E</span></div>
+              <div class="k" data-key="r" data-finger="li"><span class="k-main">R</span></div>
+              <div class="k" data-key="t" data-finger="li"><span class="k-main">T</span></div>
+              <div class="k" data-key="y" data-finger="ri"><span class="k-main">Y</span></div>
+              <div class="k" data-key="u" data-finger="ri"><span class="k-main">U</span></div>
+              <div class="k" data-key="i" data-finger="rm"><span class="k-main">I</span></div>
+              <div class="k" data-key="o" data-finger="rr"><span class="k-main">O</span></div>
+              <div class="k" data-key="p" data-finger="rp"><span class="k-main">P</span></div>
+              <div class="k" data-key="[" data-shift="{" data-finger="rp"><span class="k-sub">{</span><span class="k-main">[</span></div>
+              <div class="k" data-key="]" data-shift="}" data-finger="rp"><span class="k-sub">}</span><span class="k-main">]</span></div>
+              <div class="k key-backslash" data-key="\" data-shift="|" data-finger="rp"><span class="k-sub">|</span><span class="k-main">\</span></div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="k-row">
+              <div class="k key-caps" data-code="CapsLock" data-finger="lp"><span class="k-main">Caps</span></div>
+              <div class="k home-rest-key" data-key="a" data-home="true" data-finger="lp"><span class="k-main">A</span><span class="home-indicator"></span></div>
+              <div class="home-rest-key k" data-key="s" data-home="true" data-finger="lr"><span class="k-main">S</span><span class="home-indicator"></span></div>
+              <div class="home-rest-key k" data-key="d" data-home="true" data-finger="lm"><span class="k-main">D</span><span class="home-indicator"></span></div>
+              <div class="k key-anchor home-rest-key" data-key="f" data-home="true" data-finger="li"><span class="k-main">F</span><span class="tactile-notch"></span><span class="home-indicator"></span></div>
+              <div class="k" data-key="g" data-finger="li"><span class="k-main">G</span></div>
+              <div class="k" data-key="h" data-finger="ri"><span class="k-main">H</span></div>
+              <div class="k key-anchor home-rest-key" data-key="j" data-home="true" data-finger="ri"><span class="k-main">J</span><span class="tactile-notch"></span><span class="home-indicator"></span></div>
+              <div class="home-rest-key k" data-key="k" data-home="true" data-finger="rm"><span class="k-main">K</span><span class="home-indicator"></span></div>
+              <div class="home-rest-key k" data-key="l" data-home="true" data-finger="rr"><span class="k-main">L</span><span class="home-indicator"></span></div>
+              <div class="home-rest-key k" data-key=";" data-home="true" data-shift=":" data-finger="rp"><span class="k-sub">:</span><span class="k-main">;</span><span class="home-indicator"></span></div>
+              <div class="k" data-key="'" data-shift='"' data-finger="rp"><span class="k-sub">"</span><span class="k-main">'</span></div>
+              <div class="k key-enter" data-code="Enter" data-finger="rp"><span class="k-main">Enter</span></div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="k-row">
+              <div class="k key-lshift" data-code="ShiftLeft" data-finger="lp"><span class="k-main">Shift</span></div>
+              <div class="k" data-key="z" data-finger="lp"><span class="k-main">Z</span></div>
+              <div class="k" data-key="x" data-finger="lr"><span class="k-main">X</span></div>
+              <div class="k" data-key="c" data-finger="lm"><span class="k-main">C</span></div>
+              <div class="k" data-key="v" data-finger="li"><span class="k-main">V</span></div>
+              <div class="k" data-key="b" data-finger="li"><span class="k-main">B</span></div>
+              <div class="k" data-key="n" data-finger="ri"><span class="k-main">N</span></div>
+              <div class="k" data-key="m" data-finger="ri"><span class="k-main">M</span></div>
+              <div class="k" data-key="," data-shift="<" data-finger="rm"><span class="k-sub">&lt;</span><span class="k-main">,</span></div>
+              <div class="k" data-key="." data-shift=">" data-finger="rr"><span class="k-sub">&gt;</span><span class="k-main">.</span></div>
+              <div class="k" data-key="/" data-shift="?" data-finger="rp"><span class="k-sub">?</span><span class="k-main">/</span></div>
+              <div class="k key-rshift" data-code="ShiftRight" data-finger="rp"><span class="k-main">Shift</span></div>
+            </div>
+
+            <!-- Row 5 -->
+            <div class="k-row">
+              <div class="k key-mod" data-code="ControlLeft" data-finger="lp"><span class="k-main">Ctrl</span></div>
+              <div class="k key-mod" data-code="AltLeft" data-finger="th"><span class="k-main">Alt</span></div>
+              <div class="k key-space" data-key=" " data-finger="th"><span class="k-main">Space</span></div>
+              <div class="k key-mod" data-code="AltRight" data-finger="th"><span class="k-main">Alt</span></div>
+              <div class="k key-mod" data-code="ControlRight" data-finger="rp"><span class="k-main">Ctrl</span></div>
+            </div>
+
+            <!-- Floating Active Finger Guide Overlay -->
+            <div id="active-finger-guide" class="active-finger-guide">
+              <div class="finger-pulse-ring"></div>
+              <div class="finger-guide-pill" id="finger-guide-pill">
+                <span class="guide-hand-icon" id="guide-hand-icon">👈</span>
+                <span class="guide-text" id="guide-text">Chap ko'rsatkich barmoq: <strong>F</strong></span>
+              </div>
+              <div class="finger-guide-arrow"></div>
+            </div>
+          </div>
+
+          <!-- Hands & Finger Visualizer Bar -->
+          <div id="hands-visualizer" class="hands-visualizer">
+            <!-- Left Hand -->
+            <div class="hand-block left-hand">
+              <div class="hand-label-tag">Chap qo'l</div>
+              <div class="finger-nodes">
+                <div class="f-node zone-pinky-l" data-f="lp"><span class="f-code">LP</span><span class="f-home">A</span><span class="f-name">Jimjiloq</span></div>
+                <div class="f-node zone-ring-l" data-f="lr"><span class="f-code">LR</span><span class="f-home">S</span><span class="f-name">Nomsiz</span></div>
+                <div class="f-node zone-middle-l" data-f="lm"><span class="f-code">LM</span><span class="f-home">D</span><span class="f-name">O'rta</span></div>
+                <div class="f-node zone-index-l" data-f="li"><span class="f-code">LI</span><span class="f-home">F</span><span class="f-name">Ko'rsatkich</span></div>
+                <div class="f-node zone-thumb" data-f="th"><span class="f-code">TH</span><span class="f-home">Space</span><span class="f-name">Bosh barmoq</span></div>
+              </div>
+            </div>
+
+            <!-- Right Hand -->
+            <div class="hand-block right-hand">
+              <div class="hand-label-tag">O'ng qo'l</div>
+              <div class="finger-nodes">
+                <div class="f-node zone-thumb" data-f="th"><span class="f-code">TH</span><span class="f-home">Space</span><span class="f-name">Bosh barmoq</span></div>
+                <div class="f-node zone-index-r" data-f="ri"><span class="f-code">RI</span><span class="f-home">J</span><span class="f-name">Ko'rsatkich</span></div>
+                <div class="f-node zone-middle-r" data-f="rm"><span class="f-code">RM</span><span class="f-home">K</span><span class="f-name">O'rta</span></div>
+                <div class="f-node zone-ring-r" data-f="rr"><span class="f-code">RR</span><span class="f-home">L</span><span class="f-name">Nomsiz</span></div>
+                <div class="f-node zone-pinky-r" data-f="rp"><span class="f-code">RP</span><span class="f-home">;</span><span class="f-name">Jimjiloq</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         LESSONS QUICK DRAWER (ACCESSIBLE FROM TYPING SCREEN)
+         ==================================================================== -->
+    <div id="lesson-modal" class="modal-backdrop hidden">
+      <div class="modal-card drawer-modal">
+        <div class="drawer-header">
+          <div>
+            <h2 class="drawer-title">Darslar ro'yxati</h2>
+            <p class="drawer-desc">Ochiq darslarga tezkor o'tish</p>
+          </div>
+          <button id="close-drawer-btn" class="icon-btn" title="Yopish (Esc)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div id="drawer-list" class="drawer-list"></div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         RESULTS / STAR COMPLETION MODAL
+         ==================================================================== -->
+    <div id="results-modal" class="modal-backdrop hidden">
+      <div class="modal-card results-card">
+        <!-- Top Glow Stars & Header -->
+        <div class="results-hero-section">
+          <div class="star-rating" id="stars-row">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+          <h2 class="results-header" id="results-headline">Dars muvaffaqiyatli o'tildi!</h2>
+          <p class="results-sub" id="results-subtext">Toza ritm va yuqori aniqlik.</p>
+        </div>
+
+        <!-- 4-Column Wide Stats Grid -->
+        <div class="results-grid">
+          <div class="res-card hero-card">
+            <span class="res-card-label">Yozish tezligi</span>
+            <div class="res-card-val-row">
+              <span class="res-card-val font-mono" id="res-wpm">48</span>
+              <span class="res-card-unit">WPM</span>
+            </div>
+          </div>
+          <div class="res-card">
+            <span class="res-card-label">Aniqlik</span>
+            <div class="res-card-val-row">
+              <span class="res-card-val font-mono" id="res-acc">98.5</span>
+              <span class="res-card-unit">%</span>
+            </div>
+          </div>
+          <div class="res-card">
+            <span class="res-card-label">Vaqt</span>
+            <div class="res-card-val-row">
+              <span class="res-card-val font-mono" id="res-time">0:32</span>
+            </div>
+          </div>
+          <div class="res-card">
+            <span class="res-card-label">Xatolar</span>
+            <div class="res-card-val-row">
+              <span class="res-card-val font-mono" id="res-mistakes">1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Problem Keys Analysis Box -->
+        <div class="problem-keys-box">
+          <span class="problem-keys-title">Xatolar tahlili</span>
+          <div class="problem-keys-container" id="problem-keys-container"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="results-actions">
+          <button id="res-home-btn" class="btn btn-sec">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Bosh sahifa</span>
+          </button>
+          <button id="retry-btn" class="btn btn-sec">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><polyline points="23 20 23 14 17 14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg>
+            <span>Qayta urinish (Enter / R)</span>
+          </button>
+          <button id="next-btn" class="btn btn-pri">
+            <span>Keyingi dars (Enter)</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         GAMIFIED LOGIN & REGISTRATION MODAL
+         ==================================================================== -->
+    <div id="auth-modal" class="modal-backdrop hidden">
+      <div class="modal-card auth-card">
+        <!-- Close Button -->
+        <button id="close-auth-btn" class="auth-close-btn" title="Yopish (Esc)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+
+        <!-- Gamified Avatar Companion Hero Box -->
+        <div class="auth-avatar-hero">
+          <div class="avatar-glow-ring" id="avatar-glow-ring">
+            <span class="avatar-big-emoji" id="avatar-preview-emoji">🦊</span>
+            <div class="avatar-secret-overlay" id="avatar-secret-overlay">🙈</div>
+          </div>
+          <div class="avatar-speech-bubble" id="avatar-speech-bubble">
+            <span class="bubble-text" id="avatar-speech-text">Salom! Qahramoningizni tanlang va sayohatni boshlang!</span>
+          </div>
+        </div>
+
+        <!-- Auth Tabs (Register vs Login) -->
+        <div class="auth-tab-switch">
+          <button id="tab-register-btn" class="auth-tab-btn active">Ro'yxatdan o'tish</button>
+          <button id="tab-login-btn" class="auth-tab-btn">Tizimga kirish</button>
+        </div>
+
+        <!-- Registration Form -->
+        <form id="auth-register-form" class="auth-form-view active" onsubmit="return false;">
+          <!-- Avatar Selector -->
+          <div class="form-group">
+            <label class="form-label">Avatarni tanlang</label>
+            <div class="avatar-picker-grid" id="avatar-picker-grid">
+              <button type="button" class="avatar-option-btn active" data-avatar="🦊" data-name="Chaqqon Tulki" data-quote="Salom! Men chaqqon tulkiman, birga tezyozishni o'rganamiz!">
+                <span class="av-emoji">🦊</span>
+                <span class="av-name">Chaqqon Tulki</span>
+              </button>
+              <button type="button" class="avatar-option-btn" data-avatar="🤖" data-name="Kiber Bot" data-quote="0 xato bilan 100 WPM tezlikka erishamiz!">
+                <span class="av-emoji">🤖</span>
+                <span class="av-name">Kiber Bot</span>
+              </button>
+              <button type="button" class="avatar-option-btn" data-avatar="🚀" data-name="Fazo Sayyohi" data-quote="Cheksiz kosmik tezlik sari birga uchamiz!">
+                <span class="av-emoji">🚀</span>
+                <span class="av-name">Fazo Sayyohi</span>
+              </button>
+              <button type="button" class="avatar-option-btn" data-avatar="🦉" data-name="Dono Boyqush" data-quote="Diqqat va sabr bilan har qanday tugmani o'zlashtiramiz!">
+                <span class="av-emoji">🦉</span>
+                <span class="av-name">Dono Boyqush</span>
+              </button>
+              <button type="button" class="avatar-option-btn" data-avatar="🐯" data-name="Jasur Yo'lbars" data-quote="Hech qachon taslim bo'lmang, oldinga intiling!">
+                <span class="av-emoji">🐯</span>
+                <span class="av-name">Jasur Yo'lbars</span>
+              </button>
+              <button type="button" class="avatar-option-btn" data-avatar="⚡" data-name="Yashin Bot" data-quote="Yashindek tez va aniq zarbalar beramiz!">
+                <span class="av-emoji">⚡</span>
+                <span class="av-name">Yashin Bot</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Name & Surname Inputs -->
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="reg-first-name">Ism <span class="req">*</span></label>
+              <div class="input-wrap">
+                <span class="input-icon">👤</span>
+                <input type="text" id="reg-first-name" class="auth-input" placeholder="Ismingizni kiriting" required autocomplete="given-name">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-last-name">Familiya</label>
+              <div class="input-wrap">
+                <span class="input-icon">📝</span>
+                <input type="text" id="reg-last-name" class="auth-input" placeholder="Familiyangiz" autocomplete="family-name">
+              </div>
+            </div>
+          </div>
+
+          <!-- Password Input with Show/Hide -->
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Parol <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="reg-password" class="auth-input" placeholder="Yashirin parol yarating" required autocomplete="new-password">
+              <button type="button" class="toggle-pwd-btn" id="reg-toggle-pwd" title="Parolni ko'rsatish/yashirish">
+                <span class="pwd-eye-icon">👁️</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Skill Level Selector -->
+          <div class="form-group">
+            <label class="form-label">Yozish mahoratingiz</label>
+            <div class="skill-levels-grid" id="skill-levels-grid">
+              <label class="skill-level-card active">
+                <input type="radio" name="skill-level" value="Boshlang'ich" checked>
+                <div class="skill-card-inner">
+                  <span class="skill-icon">🟢</span>
+                  <div>
+                    <div class="skill-title">Boshlang'ich</div>
+                    <div class="skill-desc">Klaviatura bilan endi tanishyapman (0–15 WPM)</div>
+                  </div>
+                </div>
+              </label>
+              <label class="skill-level-card">
+                <input type="radio" name="skill-level" value="O'rtacha">
+                <div class="skill-card-inner">
+                  <span class="skill-icon">🟡</span>
+                  <div>
+                    <div class="skill-title">O'rtacha</div>
+                    <div class="skill-desc">Bir oz yozish tajribam bor (15–35 WPM)</div>
+                  </div>
+                </div>
+              </label>
+              <label class="skill-level-card">
+                <input type="radio" name="skill-level" value="Tajribali">
+                <div class="skill-card-inner">
+                  <span class="skill-icon">🟣</span>
+                  <div>
+                    <div class="skill-title">Tajribali</div>
+                    <div class="skill-desc">Tez va ko'p yozaman (35+ WPM)</div>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Error/Feedback banner -->
+          <div id="reg-error-msg" class="auth-error-msg hidden"></div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="reg-submit-btn" class="btn btn-auth-submit">
+            <span>Sayohatni boshlash 🚀</span>
+          </button>
+        </form>
+
+        <!-- Login Form -->
+        <form id="auth-login-form" class="auth-form-view" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label" for="login-first-name">Ism yoki Familiya <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon">👤</span>
+              <input type="text" id="login-first-name" class="auth-input" placeholder="Ro'yxatdan o'tgan ismingiz" required autocomplete="username">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Parol <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="login-password" class="auth-input" placeholder="Parolingizni kiriting" required autocomplete="current-password">
+              <button type="button" class="toggle-pwd-btn" id="login-toggle-pwd" title="Parolni ko'rsatish/yashirish">
+                <span class="pwd-eye-icon">👁️</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Error/Feedback banner -->
+          <div id="login-error-msg" class="auth-error-msg hidden"></div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="login-submit-btn" class="btn btn-auth-submit">
+            <span>Kirish 🔑</span>
+          </button>
+
+          <!-- Quick switch link -->
+          <div class="auth-switch-prompt">
+            <span>Profilingiz yo'qmi?</span>
+            <button type="button" id="goto-register-link" class="link-btn">Ro'yxatdan o'ting</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         USER PROFILE MANAGEMENT MODAL
+         ==================================================================== -->
+    <div id="profile-modal" class="modal-backdrop hidden">
+      <div class="modal-card profile-manage-card">
+        <button id="close-profile-btn" class="auth-close-btn" title="Yopish (Esc)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+
+        <div class="prof-hero-block">
+          <span class="prof-big-avatar" id="prof-modal-avatar">🦊</span>
+          <h2 class="prof-user-fullname" id="prof-modal-fullname">Foydalanuvchi</h2>
+          <span class="prof-user-skill" id="prof-modal-skill">Boshlang'ich</span>
+        </div>
+
+        <div class="prof-stats-grid">
+          <div class="prof-stat-box">
+            <span class="p-stat-val" id="prof-stat-completed">0</span>
+            <span class="p-stat-lbl">Tugallangan dars</span>
+          </div>
+          <div class="prof-stat-box">
+            <span class="p-stat-val" id="prof-stat-wpm">0</span>
+            <span class="p-stat-lbl">O'rtacha WPM</span>
+          </div>
+          <div class="prof-stat-box">
+            <span class="p-stat-val" id="prof-stat-stars">0</span>
+            <span class="p-stat-lbl">Yulduzlar ★</span>
+          </div>
+        </div>
+
+        <div class="prof-actions-row">
+          <button id="switch-account-btn" class="btn btn-sec">
+            <span>Yangi hisob / O'zgartirish</span>
+          </button>
+          <button id="logout-btn" class="btn btn-danger-sec">
+            <span>Chiqish</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="keyboard-map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
